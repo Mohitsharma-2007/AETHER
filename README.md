@@ -44,37 +44,37 @@ AETHER is an **open-source AI Agent OS** for robotics — a terminal-native syst
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                    AETHER CLI  (Rust + Ratatui)                 │
-│   ┌────────────┐  ┌──────────────┐  ┌───────────────────────┐  │
-│   │  Dashboard │  │  Task Input  │  │   Log / Trace Stream  │  │
-│   │  (TUI)     │  │  (NL → Plan) │  │   (Real-time)         │  │
-│   └────────────┘  └──────────────┘  └───────────────────────┘  │
+│   ┌────────────┐  ┌──────────────┐  ┌───────────────────────┐   │
+│   │  Dashboard │  │  Task Input  │  │   Log / Trace Stream  │   │
+│   │  (TUI)     │  │  (NL → Plan) │  │   (Real-time)         │   │
+│   └────────────┘  └──────────────┘  └───────────────────────┘   │
 └───────────────────────────┬─────────────────────────────────────┘
                             │ IPC (Unix Socket / gRPC)
 ┌───────────────────────────▼─────────────────────────────────────┐
-│                 AETHER CORE  (Python FastAPI)                    │
+│                 AETHER CORE  (Python FastAPI)                   │
 │  ┌──────────────────────────────────────────────────────────┐   │
-│  │                  Agent Orchestrator                       │   │
-│  │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌─────────┐ │   │
-│  │  │  ORACLE  │  │  HERALD  │  │SENTINEL  │  │NAVIGATOR│ │   │
-│  │  │ Planner  │→ │ Executor │→ │ Critic   │→ │ NavAgent│ │   │
-│  │  └──────────┘  └──────────┘  └──────────┘  └─────────┘ │   │
+│  │                  Agent Orchestrator                      │   │  
+│  │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌─────────┐   │   │
+│  │  │  ORACLE  │  │  HERALD  │  │SENTINEL  │  │NAVIGATOR│   │   │
+│  │  │ Planner  │→ │ Executor │→ │ Critic   │→ │ NavAgent│   │   │
+│  │  └──────────┘  └──────────┘  └──────────┘  └─────────┘   │   │
 │  └──────────────────────────────────────────────────────────┘   │
 │  ┌──────────────────────────────────────────────────────────┐   │
-│  │                     Tool Layer                            │   │
-│  │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌─────────┐ │   │
-│  │  │ROS Bridge│  │Sim Engine│  │HW Drivers│  │FS / API │ │   │
-│  │  │(ros2cli) │  │(CopSim/  │  │(Arduino/ │  │(Oneshot/│ │   │
-│  │  │          │  │ Gazebo)  │  │STM32/ESP)│  │ Rivet)  │ │   │
-│  │  └──────────┘  └──────────┘  └──────────┘  └─────────┘ │   │
+│  │                     Tool Layer                           │   │
+│  │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌─────────┐   │   │
+│  │  │ROS Bridge│  │Sim Engine│  │HW Drivers│  │FS / API │   │   │
+│  │  │(ros2cli) │  │(CopSim/  │  │(Arduino/ │  │(Oneshot/│   │   │
+│  │  │          │  │ Gazebo)  │  │STM32/ESP)│  │ Rivet)  │   │   │
+│  │  └──────────┘  └──────────┘  └──────────┘  └─────────┘   │   │
 │  └──────────────────────────────────────────────────────────┘   │
 │  ┌──────────────────────────────────────────────────────────┐   │
-│  │              Memory Layer (ChromaDB + FAISS)              │   │
-│  │     Episodic │ Semantic │ Procedural │ Spatial Maps       │   │
+│  │              Memory Layer (ChromaDB + FAISS)             │   │
+│  │     Episodic │ Semantic │ Procedural │ Spatial Maps      │   │
 │  └──────────────────────────────────────────────────────────┘   │
 └───────────────────────────┬─────────────────────────────────────┘
                             │ OpenRouter API
 ┌───────────────────────────▼─────────────────────────────────────┐
-│              FREE LLM Layer (via OpenRouter)                     │
+│              FREE LLM Layer (via OpenRouter)                    │
 │   Gemini Flash Exp │ Llama 3.1 70B │ Qwen 2.5 72B │ Deepseek R1 │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -201,13 +201,22 @@ aether/
 
 ---
 
-## 🏆 Why This Wins EYRC Shortlisting
+## 🛠️ Tech Stack
 
-1. **System-level thinking** — Not just AI, but OS-level agent infrastructure
-2. **Real hardware integration** — Works on actual microcontrollers, not just simulation
-3. **Production architecture** — Multi-agent, memory, tool-calling, self-correction
-4. **Simulation-first** — Safe testing before hardware deployment
-5. **Industry relevance** — Mirrors how real robotics companies build AI systems
+| Layer | Technology |
+|-------|-----------|
+| **CLI / TUI** | Rust 1.75+, Ratatui 0.26, Crossterm 0.27 |
+| **Backend** | Python 3.11+, FastAPI, Uvicorn, LangGraph |
+| **IPC** | gRPC (tonic + grpcio), REST API |
+| **LLM** | OpenRouter (DeepSeek R1, Qwen 2.5 72B, Gemini Flash, Llama 3.3 70B) |
+| **Memory** | ChromaDB, FAISS, JSON persistence |
+| **Simulation** | CoppeliaSim (ZMQ), Gazebo (ROS2), Webots, PyBullet, MuJoCo |
+| **Hardware** | Arduino (avrdude), ESP32 (esptool), STM32 (st-flash), RPi (SSH) |
+| **Robotics** | ROS2 Humble/Iron, Nav2, TF2, SLAM Toolbox |
+| **Vision** | OpenCV, PIL, base64 screenshot analysis |
+| **Security** | AST-based code sandbox, pattern blocking |
+| **Protocols** | Serial/UART, WiFi, MQTT, BLE, TCP Sockets |
+| **Build** | Cargo, pip, protobuf codegen |
 
 ---
 
