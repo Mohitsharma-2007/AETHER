@@ -1,0 +1,30 @@
+# Web Framework
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+grpcio>=1.62.0
+grpcio-tools>=1.62.0
+setuptools>=69.0.0
+
+# Agent Framework
+langchain>=0.1.0
+langchain-community>=0.0.12
+langgraph>=0.0.26
+langchain-openai>=0.0.5
+
+# LLM (OpenRouter is OpenAI-compatible)
+openai>=1.7.0
+httpx>=0.26.0
+
+# Memory
+chromadb>=0.4.22
+sentence-transformers>=2.3.1
+
+# Hardware
+pyserial>=3.5
+esptool>=4.7.0
+
+# Utilities
+pydantic>=2.5.0
+python-dotenv>=1.0.0
+structlog>=24.1.0
+rich>=13.7.0

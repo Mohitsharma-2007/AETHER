@@ -1,0 +1,10 @@
+{
+    "name": "TurtleBot3 Waffle Indoor Navigation",
+    "description": "TurtleBot3 Waffle Pi in an indoor room environment with walls, furniture, and waypoints for navigation testing.",
+    "robot": "turtlebot3_waffle",
+    "simulator": "coppeliasim",
+    "file": "turtlebot3_indoor.ttt",
+    "sensors": ["lidar_360", "imu", "camera_rgb"],
+    "environment": "indoor_room",
+    "ros_packages": ["nav2_bringup", "slam_toolbox", "turtlebot3_navigation2"]
+}

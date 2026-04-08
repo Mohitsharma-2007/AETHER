@@ -1,0 +1,21 @@
+{
+  "type": "differential_drive",
+  "name": "TurtleBot3 Waffle Pi",
+  "manufacturer": "ROBOTIS",
+  "sim_model": "Pioneer3DX",
+  "ros_package": "turtlebot3_bringup",
+  "sensors": [
+    {"name": "lidar", "type": "laser_scan", "topic": "/scan", "range_m": 12.0},
+    {"name": "camera", "type": "rgb", "topic": "/camera/rgb/image_raw", "resolution": [640, 480]},
+    {"name": "imu", "type": "imu", "topic": "/imu", "rate_hz": 100},
+    {"name": "odom", "type": "odometry", "topic": "/odom", "rate_hz": 30}
+  ],
+  "actuators": [
+    {"name": "left_motor", "type": "velocity", "topic": "/cmd_vel"},
+    {"name": "right_motor", "type": "velocity", "topic": "/cmd_vel"}
+  ],
+  "dimensions": {"length_m": 0.281, "width_m": 0.306, "height_m": 0.141},
+  "max_speed_mps": 0.26,
+  "wheel_radius_m": 0.033,
+  "wheel_separation_m": 0.160
+}

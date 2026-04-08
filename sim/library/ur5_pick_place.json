@@ -1,0 +1,17 @@
+{
+    "name": "6-DOF Robotic Arm Pick and Place",
+    "description": "UR5 robotic arm on a table with objects for pick-and-place manipulation tasks using MoveIt2.",
+    "robot": "ur5_with_gripper",
+    "simulator": "coppeliasim",
+    "file": "ur5_pick_place.ttt",
+    "sensors": [
+        "depth_camera",
+        "force_torque_sensor"
+    ],
+    "environment": "tabletop_workspace",
+    "ros_packages": [
+        "moveit2",
+        "ur_robot_driver",
+        "ros2_control"
+    ]
+}

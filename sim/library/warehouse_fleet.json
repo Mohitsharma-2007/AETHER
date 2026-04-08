@@ -1,0 +1,18 @@
+{
+    "name": "Warehouse Robot Fleet",
+    "description": "Multiple AMR robots in a warehouse environment with shelves, corridors, and docking stations for multi-robot coordination.",
+    "robot": "amr_fleet_x3",
+    "simulator": "gazebo",
+    "file": "warehouse_fleet.world",
+    "sensors": [
+        "lidar_2d",
+        "ultrasonic_array",
+        "imu"
+    ],
+    "environment": "warehouse",
+    "ros_packages": [
+        "nav2_bringup",
+        "robot_localization",
+        "ros2_control"
+    ]
+}

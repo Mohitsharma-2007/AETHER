@@ -1,0 +1,24 @@
+{
+  "type": "quadrotor",
+  "name": "Crazyflie 2.1",
+  "manufacturer": "Bitcraze",
+  "sim_model": "Crazyflie",
+  "ros_package": "crazyflie_ros2",
+  "sensors": [
+    {"name": "camera", "type": "rgb", "topic": "/camera/image_raw", "resolution": [320, 240]},
+    {"name": "imu", "type": "imu", "topic": "/imu", "rate_hz": 500},
+    {"name": "gps", "type": "nav_sat_fix", "topic": "/gps/fix", "rate_hz": 10},
+    {"name": "barometer", "type": "fluid_pressure", "topic": "/baro", "rate_hz": 50},
+    {"name": "flow_deck", "type": "optical_flow", "topic": "/flow", "rate_hz": 100}
+  ],
+  "actuators": [
+    {"name": "rotor_1", "type": "thrust", "max_rpm": 21000},
+    {"name": "rotor_2", "type": "thrust", "max_rpm": 21000},
+    {"name": "rotor_3", "type": "thrust", "max_rpm": 21000},
+    {"name": "rotor_4", "type": "thrust", "max_rpm": 21000}
+  ],
+  "mass_g": 27,
+  "max_altitude_m": 10.0,
+  "flight_time_min": 7,
+  "max_speed_mps": 3.0
+}

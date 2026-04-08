@@ -1,0 +1,16 @@
+{
+    "name": "Line Follower Arena (EYRC)",
+    "description": "EYRC-style competition arena with colored lines, turns, intersections, and marker zones for line-following robots.",
+    "robot": "eyrc_bot",
+    "simulator": "coppeliasim",
+    "file": "eyrc_line_arena.ttt",
+    "sensors": [
+        "line_sensor_array",
+        "color_sensor",
+        "ultrasonic"
+    ],
+    "environment": "competition_arena",
+    "ros_packages": [
+        "micro_ros_agent"
+    ]
+}

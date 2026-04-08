@@ -1,0 +1,47 @@
+# AETHER Default Configuration
+# Copy to ~/.config/aether/config.toml and customize
+
+[core]
+host = "localhost"
+grpc_port = 50051
+
+[llm]
+provider = "openrouter"           # openrouter | ollama
+default_model_type = "fast"
+max_retries = 3
+timeout_seconds = 30
+
+[llm.openrouter]
+api_key = ""                      # Or use OPENROUTER_API_KEY env var
+referer = "https://github.com/YOUR_USERNAME/aether"
+
+[llm.ollama]
+host = "http://localhost:11434"
+default_model = "llama3.1:8b"
+
+[robot]
+type = "turtlebot3_waffle"
+ros_version = "humble"
+default_simulator = "coppeliasim"
+
+[simulators]
+coppeliasim_host = "localhost"
+coppeliasim_port = 23000
+gazebo_world = "turtlebot3_world"
+pybullet_gui = true
+webots_time_step = 64
+
+[hardware]
+default_port = "/dev/ttyUSB0"     # Linux; COM3 on Windows
+default_baud = 115200
+dry_run = false                   # Set true to prevent actual flashing
+auto_discover = true
+
+[memory]
+persist_dir = "~/.aether/memory"
+embedding_model = "all-MiniLM-L6-v2"
+
+[agents]
+max_retry_count = 5
+execution_timeout_seconds = 60
+sandbox_enabled = true

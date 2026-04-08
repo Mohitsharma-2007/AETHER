@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER Native IDE</title>
+    <!-- Use Tailwind for rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.38.0/min/vs/loader.min.js"></script>
+    <style>
+        body { margin: 0; overflow: hidden; background-color: #1e1e1e; color: #d4d4d4; font-family: 'Consolas', monospace; }
+        .sidebar { width: 250px; background-color: #252526; border-right: 1px solid #333; overflow-y: auto; }
+        .file-item { padding: 4px 8px; cursor: pointer; user-select: none; font-size: 13px; }
+        .file-item:hover { background-color: #2a2d2e; }
+        .file-item.active { background-color: #37373d; }
+        #editor-container { width: 100%; height: calc(100vh - 200px); }
+        .terminal { height: 200px; background-color: #1e1e1e; border-top: 1px solid #333; padding: 10px; overflow-y: auto; font-family: monospace; font-size: 12px; white-space: pre-wrap; }
+        .header { height: 40px; background-color: #333333; display: flex; align-items: center; padding: 0 15px; justify-content: space-between; }
+        .run-btn { background-color: #0e639c; color: white; border: none; padding: 4px 12px; cursor: pointer; border-radius: 2px; }
+        .run-btn:hover { background-color: #1177bb; }
+    </style>
+</head>
+<body class="flex flex-col h-screen">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="text-sm font-bold flex items-center gap-2">
+            <span class="text-blue-400">AETHER</span> <span class="text-gray-400 font-normal ml-2">Native Workspace IDE</span>
+            <span id="project-path" class="text-gray-500 ml-4 text-xs font-mono"></span>
+        </div>
+        <div class="flex gap-2">
+            <button class="run-btn flex items-center gap-1 text-sm font-bold" onclick="runScript()">
+                ▶ Run Script
+            </button>
+            <button class="bg-[#4d4d4d] hover:bg-[#5a5a5a] text-white px-3 py-1 text-sm rounded ml-2" onclick="saveFile()">
+                💾 Save
+            </button>
+        </div>
+    </div>
+
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Sidebar -->
+        <div class="sidebar py-2" id="file-tree">
+            <!-- Files loaded dynamically -->
+            <div class="text-xs text-gray-500 px-2 uppercase tracking-wide mb-2">Explorer</div>
+        </div>
+
+        <!-- Main Editor Area -->
+        <div class="flex flex-col flex-1">
+            <div id="editor-container"></div>
+            
+            <!-- Terminal/Output -->
+            <div class="terminal" id="terminal-output">
+                <div class="text-gray-500 italic">No output yet. Click 'Run Script' to execute main.py...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const workspacePath = urlParams.get('path');
+        document.getElementById('project-path').innerText = workspacePath || "No workspace loaded";
+        
+        let editor;
+        let currentFile = null;
+
+        require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.38.0/min/vs' } });
+        require(['vs/editor/editor.main'], function() {
+            editor = monaco.editor.create(document.getElementById('editor-container'), {
+                value: ["# Loading workspace...", ""].join('\n'),
+                language: 'python',
+                theme: 'vs-dark',
+                automaticLayout: true,
+                minimap: { enabled: false }
+            });
+            
+            if (workspacePath) {
+                loadFiles();
+            }
+        });
+
+        async function loadFiles() {
+            try {
+                const res = await fetch(`/api/ide/files?path=${encodeURIComponent(workspacePath)}`);
+                const data = await res.json();
+                
+                const tree = document.getElementById('file-tree');
+                tree.innerHTML = '<div class="text-xs text-gray-500 px-2 uppercase tracking-wide mb-2">Explorer</div>';
+                
+                data.files.forEach(file => {
+                    const div = document.createElement('div');
+                    div.className = 'file-item';
+                    div.innerText = '📄 ' + file;
+                    div.onclick = () => openFile(file, div);
+                    tree.appendChild(div);
+                });
+
+                // Auto-open main.py if exists
+                if (data.files.includes('main.py')) {
+                    openFile('main.py', tree.children[1]);
+                }
+            } catch(e) {
+                document.getElementById('terminal-output').innerHTML += `<div class="text-red-400">Failed to load files: ${e.message}</div>`;
+            }
+        }
+
+        async function openFile(filename, element) {
+            document.querySelectorAll('.file-item').forEach(el => el.classList.remove('active'));
+            if(element) element.classList.add('active');
+            currentFile = filename;
+            
+            try {
+                const res = await fetch(`/api/ide/read?path=${encodeURIComponent(workspacePath)}&file=${encodeURIComponent(filename)}`);
+                const data = await res.json();
+                editor.setValue(data.content);
+                
+                const model = editor.getModel();
+                if(filename.endsWith('.js') || filename.endsWith('.json')) monaco.editor.setModelLanguage(model, 'javascript');
+                else if(filename.endsWith('.py')) monaco.editor.setModelLanguage(model, 'python');
+                else if(filename.endsWith('.md')) monaco.editor.setModelLanguage(model, 'markdown');
+                else monaco.editor.setModelLanguage(model, 'plaintext');
+            } catch(e) {
+                document.getElementById('terminal-output').innerHTML += `<div class="text-red-400">Failed to read file: ${e.message}</div>`;
+            }
+        }
+
+        async function saveFile() {
+            if(!currentFile) return;
+            const content = editor.getValue();
+            try {
+                const res = await fetch('/api/ide/write', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ path: workspacePath, file: currentFile, content: content })
+                });
+                const term = document.getElementById('terminal-output');
+                term.innerHTML += `<div class="text-green-400">[AETHER]: Saved ${currentFile} at ${new Date().toLocaleTimeString()}</div>`;
+                term.scrollTop = term.scrollHeight;
+            } catch(e) {
+                document.getElementById('terminal-output').innerHTML += `<div class="text-red-400">Failed to save: ${e.message}</div>`;
+            }
+        }
+
+        async function runScript() {
+            if(!currentFile) return;
+            await saveFile();
+            const term = document.getElementById('terminal-output');
+            term.innerHTML += `<div class="text-blue-400 border-t border-gray-700 mt-2 pt-2">[AETHER]: Running ${currentFile}...</div>`;
+            
+            try {
+                const res = await fetch('/api/ide/run', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ path: workspacePath, file: currentFile })
+                });
+                const data = await res.json();
+                if(data.error) {
+                    term.innerHTML += `<div class="text-red-400">${data.error}\n${data.stderr || ''}</div>`;
+                } else {
+                    term.innerHTML += `<div class="text-gray-300">${data.stdout}</div>`;
+                    if(data.stderr) term.innerHTML += `<div class="text-yellow-400">${data.stderr}</div>`;
+                }
+                term.scrollTop = term.scrollHeight;
+            } catch(e) {
+                term.innerHTML += `<div class="text-red-400">Execution failed: ${e.message}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "type": "quadruped",
+  "name": "Boston Dynamics Spot",
+  "manufacturer": "Boston Dynamics",
+  "sim_model": "Spot",
+  "ros_package": "spot_driver",
+  "sensors": [
+    {"name": "imu", "type": "imu", "topic": "/spot/imu", "rate_hz": 200},
+    {"name": "lidar", "type": "laser_scan", "topic": "/scan", "range_m": 30.0},
+    {"name": "front_camera", "type": "rgb_depth", "topic": "/spot/camera/frontleft/image", "resolution": [640, 480]},
+    {"name": "rear_camera", "type": "rgb", "topic": "/spot/camera/back/image", "resolution": [640, 480]},
+    {"name": "joint_states", "type": "joint_state", "topic": "/spot/joint_states", "rate_hz": 100}
+  ],
+  "actuators": [
+    {"name": "fl_hip", "type": "position", "range_rad": [-0.79, 0.79]},
+    {"name": "fl_knee", "type": "position", "range_rad": [-2.79, -0.25]},
+    {"name": "fl_ankle", "type": "position", "range_rad": [-0.52, 2.36]},
+    {"name": "fr_hip", "type": "position", "range_rad": [-0.79, 0.79]},
+    {"name": "fr_knee", "type": "position", "range_rad": [-2.79, -0.25]},
+    {"name": "fr_ankle", "type": "position", "range_rad": [-0.52, 2.36]},
+    {"name": "rl_hip", "type": "position", "range_rad": [-0.79, 0.79]},
+    {"name": "rl_knee", "type": "position", "range_rad": [-2.79, -0.25]},
+    {"name": "rl_ankle", "type": "position", "range_rad": [-0.52, 2.36]},
+    {"name": "rr_hip", "type": "position", "range_rad": [-0.79, 0.79]},
+    {"name": "rr_knee", "type": "position", "range_rad": [-2.79, -0.25]},
+    {"name": "rr_ankle", "type": "position", "range_rad": [-0.52, 2.36]}
+  ],
+  "mass_kg": 32.7,
+  "max_speed_mps": 1.6,
+  "battery_wh": 605,
+  "runtime_min": 90
+}

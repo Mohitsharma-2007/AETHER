@@ -1,0 +1,18 @@
+{
+    "name": "Drone Outdoor Survey",
+    "description": "Quadcopter drone in an outdoor environment with buildings, trees, and waypoints for aerial survey missions.",
+    "robot": "iris_quadcopter",
+    "simulator": "gazebo",
+    "file": "drone_outdoor.world",
+    "sensors": [
+        "gps",
+        "imu",
+        "downward_camera",
+        "barometer"
+    ],
+    "environment": "outdoor_urban",
+    "ros_packages": [
+        "px4_ros_com",
+        "px4_msgs"
+    ]
+}

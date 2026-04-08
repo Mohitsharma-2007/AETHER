@@ -1,0 +1,57 @@
+# Rust
+/cli/target/
+**/*.rs.bk
+Cargo.lock
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+*.local
+
+# Memory / Data
+*.db
+*.sqlite
+chromadb_data/
+faiss_index/
+
+# Temp
+/tmp/
+aether_workspace/
+
+# Build artifacts
+*.hex
+*.bin
+*.elf
+*.uf2
+
+# Proto generated
+*_pb2.py
+*_pb2_grpc.py
+*_pb2.pyi
+
+# Logs
+*.log
+.claude/

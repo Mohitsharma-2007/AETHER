@@ -1,0 +1,17 @@
+{
+    "name": "PyBullet Quadruped Locomotion",
+    "description": "Spot-like quadruped robot on flat terrain for locomotion gait training with reinforcement learning.",
+    "robot": "quadruped_12dof",
+    "simulator": "pybullet",
+    "file": "quadruped_flat.urdf",
+    "sensors": [
+        "joint_encoders",
+        "imu",
+        "foot_contact"
+    ],
+    "environment": "flat_terrain",
+    "ros_packages": [
+        "ros2_control",
+        "joint_trajectory_controller"
+    ]
+}
